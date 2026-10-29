@@ -69,17 +69,28 @@ t = 0
 state = 0
 
 # Simulating X(t) for 50 days
-X = [0]
+area = 0
 while t < days:
-    t += sojourn_time(state, lam, mu)
+
+    dt = sojourn_time(state, lam, mu)
+
+    # Shorten the time interval for the last step
+    if t + dt > days:
+            area += (days - t) * state
+            break
+
+    # L is the average state over time
+    # so area measures the integral over the states
+    # with regard to time 
     state = jump(state, lam, mu)
-    X.append(state)
+    area += dt * state
+    t += dt
     
 
 print(f"After {days/60} days there are {state} patients in the UCC")
 
 # Estimate the expected time a patient spends in the UCC
-L = np.mean(np.array(X))
+L = area / days
 W = 1/ lam * L      # Little's law
 
 print(f"The average time before a patient leaves the system is {round(W, 3)} hours")
@@ -88,22 +99,31 @@ print(f"The average time before a patient leaves the system is {round(W, 3)} hou
 N = 30
 W = np.zeros(30)
 
-X_lists = []
-
 for i in range(N):
 
-     X_lists.append([0])
      t = 0
+     area = 0  
 
      while t < days:
-        t += sojourn_time(state, lam, mu)
+        dt = sojourn_time(state, lam, mu)
+
+        # Shorten the time interval for the last step
+        if t + dt > days:
+                area += (days - t) * state
+                break
+        t += dt
+
+        # L is the average state over time
+        # so area measures the integral over the states
+        # with regard to time 
+        area += dt * state      
         state = jump(state, lam, mu)
-        X_lists[i].append(state)
+   
         
 
      # Estimate the expected time a patient spends in the UCC
-     L = np.mean(np.array(X_lists[i]))
-     W[i] = 1/ lam * L  
+     L = area/ days
+     W[i] = 1/ lam * L      # Little's law
 
 
 W_bar = np.mean(W)
@@ -133,8 +153,8 @@ fig, ax = plt.subplots()
 for i in range(len(t_list) - 1):
     ax.hlines(y=X[i], xmin=t_list[i], xmax=t_list[i+1], linewidth=2)
 
-ax.set_title("A simulation of X(t)")
+#ax.set_title("A simulation of X(t)")
 ax.set_xlabel("t (hours)")
 ax.set_ylabel("Patients")
 ax.set_xlim(0, hours)
-plt.show()
+plt.savefig("1b.pdf")
