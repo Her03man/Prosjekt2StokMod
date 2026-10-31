@@ -65,7 +65,50 @@ std_post = np.sqrt(np.diag(K_post))
 
 
 # 95% confidence interval
-z= norm.ppf(0.95)
+z= norm.ppf(0.90)
 lower = mu_post -z*std_post
 upper = mu_post + z*std_post
+
+
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.plot(theta_array, mu_post)
+ax.fill_between(theta_array, lower, upper, color= "lightblue", alpha = 0.5, label = r"90 $\%$ confidence interval")
+ax.scatter(theta_eval,
+            y_eval,
+            color="red",
+            zorder=3,
+            label="Observations")
+ax.plot(theta_array, mu_G, "--", label = "prior mean = 0.5")
+
+ax.set_xlabel(r"$\theta$")
+ax.set_ylabel(r"$Y(\theta$)")
+
+ax.set_title("A plot of the climate model fit")
+ax.grid(True)
+ax.legend()
+
+plt.tight_layout()
+plt.show()
+
+
+
+#2b
+
+
+# We have a multivariate normal distribution with expected value mu_post (51-element vector) and variance std_post (51-element vector)
+
+# We calculalte  P(Y(theta)<30).
+prob = norm.cdf((0.30 - mu_post)/std_post)
+
+print(prob)
+
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.plot(theta_array, prob)
+ax.set_ylabel("Probability")
+ax.set_xlabel(r"$\theta$")
+ax.grid(True)
+ax.legend()
+plt.show()
+
+
 
