@@ -75,19 +75,19 @@ upper = mu_post + z*std_post
 
 
 fig, ax = plt.subplots(figsize=(10, 6))
-ax.plot(theta_array, mu_post)
-ax.fill_between(theta_array, lower, upper, color= "lightblue", alpha = 0.5, label = r"90 $\%$ confidence interval")
+ax.plot(theta_array, mu_post, label = "posterior mean")
+ax.fill_between(theta_array, lower, upper, color= "lightblue", alpha = 0.5, label = r"90 $\%$ prediction interval")
 ax.scatter(theta_eval,
             y_eval,
             color="red",
             zorder=3,
             label="Observations")
-ax.plot(theta_array, mu_G, "--", label = "prior mean = 0.5")
+ax.plot(theta_array, mu_G, "--", label = "prior mean")
 
-ax.set_xlabel(r"$\theta$")
-ax.set_ylabel(r"$Y(\theta$)")
+ax.set_xlabel(r"Parameter $\theta$")
+ax.set_ylabel(r"Fit $y(\theta$)")
 
-ax.set_title(r"2a) Bayesian optimization for the fit y given $\theta$, 5 data points")
+# ax.set_title(r"Posterior distribution of y($\theta$) after 5 observations")
 ax.grid(True)
 ax.legend()
 
@@ -106,11 +106,13 @@ plt.show()
 prob = norm.cdf((0.30 - mu_post)/std_post)
 
 fig, ax = plt.subplots(figsize=(10, 6))
-ax.plot(theta_array, prob, label = r"$Y(\theta) \leq 0.3$")
-ax.set_ylabel("Probability")
-ax.set_xlabel(r"$\theta$")
-ax.set_title(r"2b) $P((Y( \theta ) < 0.3) $")
+ax.plot(theta_array, prob, label = r"$P(Y(\theta) \leq 0.3)$")
+ax.scatter(theta_eval, np.zeros_like(theta_eval), color = "r" ,label = "Observations")
+ax.set_ylabel("Posterior robability")
+ax.set_xlabel(r"Parameter $\theta$")
+ax.set_title(r"Posterior probability of reaching the threshold  $Y( \theta ) < 0.3$")
 ax.grid(True)
+
 ax.legend()
 plt.savefig("2b.pdf", bbox_inches="tight")
 plt.show()
@@ -162,19 +164,19 @@ lower = mu_post -z*std_post
 upper = mu_post + z*std_post
 
 fig, ax = plt.subplots(figsize=(10, 6))
-ax.plot(theta_array, mu_post)
-ax.fill_between(theta_array, lower, upper, color= "lightblue", alpha = 0.5, label = r"90 $\%$ confidence interval")
+ax.plot(theta_array, mu_post, label = "posterior mean")
+ax.fill_between(theta_array, lower, upper, color= "lightblue", alpha = 0.5, label = r"90 $\%$ prediction interval")
 ax.scatter(theta_eval,
             y_eval,
             color="red",
             zorder=3,
             label="Observations")
-ax.plot(theta_array, mu_G, "--", label = "prior mean = 0.5")
+ax.plot(theta_array, mu_G, "--", label = "prior mean")
 
-ax.set_xlabel(r"$\theta$")
-ax.set_ylabel(r"$Y(\theta$)")
+ax.set_xlabel(r"parameter $\theta$")
+ax.set_ylabel(r"Fit $y(\theta$)")
 
-ax.set_title(r"2c) Bayesian optimization for the fit y given $\theta$, 6 data points")
+# ax.set_title(r"Posterior distribution of y($\theta$) after 6 observations")
 ax.grid(True)
 ax.legend()
 
@@ -187,13 +189,13 @@ plt.show()
 # We calculalte  P(Y(theta)<30).
 prob = norm.cdf((0.30 - mu_post)/std_post)
 
-print(np.min(std_post))
 
 fig, ax = plt.subplots(figsize=(10, 6))
-ax.plot(theta_array, prob, label = r"$Y(\theta) \leq 0.3$")
-ax.set_ylabel("Probability")
-ax.set_xlabel(r"$\theta$")
-ax.set_title(r"2c) $P((Y( \theta ) < 0.3) $")
+ax.plot(theta_array, prob, label = r"$P(Y(\theta) \leq 0.3)$")
+ax.scatter(theta_eval, np.zeros_like(theta_eval), color = "r" ,label = "Observations")
+ax.set_ylabel("Posterior probability")
+ax.set_xlabel(r"Parameter $\theta$")
+ax.set_title(r"Posterior probability of reaching the threshold  $Y( \theta ) < 0.3$")
 ax.grid(True)
 ax.legend()
 plt.savefig("2c2.pdf", bbox_inches="tight")
