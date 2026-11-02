@@ -68,8 +68,8 @@ std_post = np.sqrt(var_post)
 
 
 
-# 90% confidence interval
-z= norm.ppf(0.90)
+# 90% confidence interval. Need to use the 95% quantile.
+z= norm.ppf(0.95)
 lower = mu_post -z*std_post
 upper = mu_post + z*std_post
 
