@@ -87,10 +87,11 @@ ax.plot(theta_array, mu_G, "--", label = "prior mean = 0.5")
 ax.set_xlabel(r"$\theta$")
 ax.set_ylabel(r"$Y(\theta$)")
 
-ax.set_title("A plot of the climate model fit")
+ax.set_title(r"2a) Bayesian optimization for the fit y given $\theta$, 5 data points")
 ax.grid(True)
 ax.legend()
 
+plt.savefig("2a.pdf", bbox_inches="tight")
 plt.tight_layout()
 plt.show()
 
@@ -108,8 +109,10 @@ fig, ax = plt.subplots(figsize=(10, 6))
 ax.plot(theta_array, prob, label = r"$Y(\theta) \leq 0.3$")
 ax.set_ylabel("Probability")
 ax.set_xlabel(r"$\theta$")
+ax.set_title(r"2b) $P((Y( \theta ) < 0.3) $")
 ax.grid(True)
 ax.legend()
+plt.savefig("2b.pdf", bbox_inches="tight")
 plt.show()
 
 
@@ -171,10 +174,11 @@ ax.plot(theta_array, mu_G, "--", label = "prior mean = 0.5")
 ax.set_xlabel(r"$\theta$")
 ax.set_ylabel(r"$Y(\theta$)")
 
-ax.set_title("A plot of the climate model fit")
+ax.set_title(r"2c) Bayesian optimization for the fit y given $\theta$, 6 data points")
 ax.grid(True)
 ax.legend()
 
+plt.savefig("2c1.pdf", bbox_inches="tight")
 plt.tight_layout()
 plt.show()
 
@@ -189,8 +193,10 @@ fig, ax = plt.subplots(figsize=(10, 6))
 ax.plot(theta_array, prob, label = r"$Y(\theta) \leq 0.3$")
 ax.set_ylabel("Probability")
 ax.set_xlabel(r"$\theta$")
+ax.set_title(r"2c) $P((Y( \theta ) < 0.3) $")
 ax.grid(True)
 ax.legend()
+plt.savefig("2c2.pdf", bbox_inches="tight")
 plt.show()
 
 i = np.argmax(prob)
