@@ -97,7 +97,7 @@ ax.set_ylabel(r"Fit $y(\theta$)")
 ax.grid(True)
 ax.legend()
 
-plt.savefig("2a.pdf", bbox_inches="tight")
+plt.savefig("output/2a.pdf", bbox_inches="tight")
 plt.tight_layout()
 plt.show()
 
@@ -119,7 +119,7 @@ ax.set_xlabel(r"Parameter $\theta$")
 ax.grid(True)
 
 ax.legend()
-plt.savefig("2b.pdf", bbox_inches="tight")
+plt.savefig("output/2b.pdf", bbox_inches="tight")
 plt.show()
 
 
@@ -185,7 +185,7 @@ ax.set_ylabel(r"Fit $y(\theta$)")
 ax.grid(True)
 ax.legend()
 
-plt.savefig("2c1.pdf", bbox_inches="tight")
+plt.savefig("output/2c1.pdf", bbox_inches="tight")
 plt.tight_layout()
 plt.show()
 

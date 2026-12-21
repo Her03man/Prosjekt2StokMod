@@ -157,4 +157,4 @@ for i in range(len(t_list) - 1):
 ax.set_xlabel("t (hours)")
 ax.set_ylabel("Patients")
 ax.set_xlim(0, hours)
-plt.savefig("1b.pdf")
+plt.savefig("output/1b.pdf")
