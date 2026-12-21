@@ -14,6 +14,9 @@ Simulating M/M/s queues.
 Task 2
 Using Gaussian processes to predict best fit for a climate model.
 
+For results, see "report".
+For code, see "task..."
+
 Libraries
 Numpy, random, matplotlib, scipy
 
