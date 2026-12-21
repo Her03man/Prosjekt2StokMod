@@ -1,4 +1,4 @@
-# TMA 4265 Stochastic Modeling
+# TMA4265 Stochastic Modeling
 
 Project 2 - Fall 2026
 Authors Erik Haddon, Vemund Solli Wilhelmsen and Herman Halvorsen Berggreen
